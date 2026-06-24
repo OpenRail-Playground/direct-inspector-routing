@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Direct-Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800;900&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="phone">
+  <div class="notch"></div>
+  <div class="statusbar">
+    <span>9:41</span>
+    <span>●●● Vodafone</span>
+  </div>
+
+  <!-- ===== LOGIN SCREEN ===== -->
+  <div id="loginScreen">
+    <div class="login-top">
+      <div class="login-mark">S</div>
+      <h1>Direct-Planner</h1>
+      <p>Sign in to plan your route across the Austrian rail network.</p>
+    </div>
+    <div class="login-form">
+      <div class="login-field">
+        <label>Name</label>
+        <input type="text" id="loginName" placeholder="e.g. Lu" autocomplete="name" />
+      </div>
+      <div class="login-field">
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" />
+      </div>
+      <button class="login-btn" id="loginBtn">Sign in</button>
+      <div class="login-error" id="loginError"></div>
+      <div class="login-hint">Demo only — enter any name and password to continue.</div>
+    </div>
+    <div class="login-footer">
+      <span>Direct-Planner</span>
+      <div class="track-divider"></div>
+      <span>v1.0</span>
+    </div>
+  </div>
+
+  <!-- ===== APP SCREEN ===== -->
+  <div id="appScreen" style="display:none; flex:1; flex-direction:column; min-height:0;">
+
+  <div class="header">
+    <div class="header-top">
+      <div class="brand"><span class="dot"></span>Direct-Planner</div>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div class="user-chip">
+          <div class="avatar" id="userAvatar">?</div>
+          <span class="uname" id="userName">—</span>
+        </div>
+        <div class="oebb-logo">
+	<img src="/logo.png" alt="Logo">
+          <svg class="mark" viewBox="0 0 160 96" xmlns="http://www.w3.org/2000/svg">
+            <path d="M40 8 L100 8 L130 48 L100 88 L40 88 L10 48 Z" fill="#D6304A"/>
+            <path d="M68 26 L92 26 L34 70 L10 70 Z" fill="#FFFFFF"/>
+          </svg>
+                  </div>
+      </div>
+    </div>
+    <div class="eyebrow">Best route &middot; Austria network</div>
+  </div>
+
+  <div class="content">
+
+    <div class="field">
+      <label>From</label>
+      <select id="fromStation"></select>
+    </div>
+
+    <div class="swap-track">
+      <div class="line"></div>
+      <div class="swap-btn" id="swapBtn" title="Swap stations">⇅</div>
+      <div class="line"></div>
+    </div>
+
+    <div class="field" style="margin-top:-4px;">
+      <label>To</label>
+      <select id="toStation"></select>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label>Depart after</label>
+        <input type="time" id="startTime" value="08:00"/>
+      </div>
+      <div class="field">
+        <label>Arrive before</label>
+        <input type="time" id="endTime" value="16:00"/>
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:-4px;">
+      <label>Date</label>
+      <input type="date" id="travelDate" />
+    </div>
+
+    <button class="search-btn" id="searchBtn">
+      <span class="spinner" aria-hidden="true"></span>
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <span class="search-label">Find best trip</span>
+    </button>
+
+    <div class="divider"><span>Result</span><div class="line"></div></div>
+
+    <div id="empty" class="empty-state">
+      <div class="icon">🚉</div>
+      <h4>No trip searched yet</h4>
+      <p>Choose your stations and time window, then tap "Find best trip" to see the optimal connection.</p>
+    </div>
+
+    <div id="result">
+      <div class="view-toggle">
+        <button id="tabList" class="active">List</button>
+        <button id="tabMap">Map</button>
+      </div>
+      <div id="listView">
+        <div class="board" id="board"></div>
+        <div class="summary-strip" id="summary"></div>
+      </div>
+      <div id="mapView" style="display:none;">
+        <div class="map-wrap">
+          <svg id="mapSvg" viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div class="map-legend" id="mapLegend"></div>
+      </div>
+    </div>
+
+  </div>
+  </div><!-- /appScreen -->
+</div>
+
+<script>
+const SERVER_STATIONS = null; // populated by Flask
+</script>
+<script src="script.js"></script>
+</body>
+</html>
