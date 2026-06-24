@@ -94,8 +94,6 @@ const resultEl = document.getElementById("result");
 const boardEl = document.getElementById("board");
 const summaryEl = document.getElementById("summary");
 
-let lastPath = null;
-
 searchBtn.addEventListener("click", handleSearch);
 
 function handleSearch() {
@@ -159,8 +157,6 @@ function displayErrorResult(message) {
     <p style="color:#9c9282;">${message}</p>
   </div>`;
   summaryEl.innerHTML = "";
-  lastPath = null;
-  renderMap(null);
 }
 
 function displayNoConnectionResult() {
@@ -170,8 +166,6 @@ function displayNoConnectionResult() {
     <p style="color:#9c9282;">No feasible trip between these stations in that time window. Try widening it.</p>
   </div>`;
   summaryEl.innerHTML = "";
-  lastPath = null;
-  renderMap(null);
 }
 
 function displaySearchResults(legs, from, to) {
@@ -196,9 +190,6 @@ function displaySearchResults(legs, from, to) {
     <div class="pill"><div class="v">${travelDateInput.value || "-"}</div><div class="k">Date</div></div>
     <div class="pill"><div class="v">${firstDep}&#8211;${finalArr}</div><div class="k">Window</div></div>
   `;
-
-  lastPath = legs;
-  renderMap(lastPath);
 }
 
 function renderLegHTML(leg, i) {
@@ -324,104 +315,6 @@ function toggleStops(i) {
 }
 
 // ============================================
-// MAP VIEW
-// ============================================
-
-const cityXY = {
-  "Wien Hauptbahnhof": [792.0, 198.0],
-  "Wien Meidling": [766.0, 214.0],
-  "Götzendorf Bahnhof": [822.0, 246.0],
-  "Salzburg Hauptbahnhof": [410.0, 276.0],
-  "Salzburg-Süd S-Bahn": [422.0, 302.0],
-};
-
-const legColors = ["#C1272D", "#1B5E3F", "#1F4E8C", "#9A6B00", "#6B3FA0"];
-
-function curvedPathD(p1, p2, rad) {
-  const [x1, y1] = p1,
-    [x2, y2] = p2;
-  const mx = (x1 + x2) / 2,
-    my = (y1 + y2) / 2;
-  const dx = x2 - x1,
-    dy = y2 - y1;
-  let px = -dy,
-    py = dx;
-  const norm = Math.hypot(px, py) || 1;
-  px /= norm;
-  py /= norm;
-  const dist = Math.hypot(dx, dy);
-  const cx = mx + px * rad * dist;
-  const cy = my + py * rad * dist;
-  return { d: `M ${x1},${y1} Q ${cx},${cy} ${x2},${y2}`, ctrl: [cx, cy] };
-}
-
-function renderMap(path) {
-  const svg = document.getElementById("mapSvg");
-  const legend = document.getElementById("mapLegend");
-
-  let svgContent = "";
-
-  // Base map (Austria state outlines)
-  austriaPaths.forEach((d) => {
-    svgContent += `<path d="${d}" fill="#E5E1D4" stroke="#AFA48C" stroke-width="1.2"/>`;
-  });
-
-  // Route segments
-  if (path && path.length) {
-    path.forEach((leg, i) => {
-      const p1 = cityXY[leg.from];
-      const p2 = cityXY[leg.to];
-      if (!p1 || !p2) return;
-
-      const rad = 0.18;
-      const { d } = curvedPathD(p1, p2, rad);
-      const color = legColors[i % legColors.length];
-
-      svgContent += `
-        <path d="${d}" fill="none" stroke="#2B2620" stroke-width="9" stroke-linecap="round" opacity="0.9"/>
-        <path d="${d}" fill="none" stroke="${color}" stroke-width="6.5" stroke-linecap="round"/>
-        <path d="${d}" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="4 6"/>
-      `;
-    });
-  }
-
-  // City markers
-  Object.entries(cityXY).forEach(([city, [x, y]]) => {
-    const onRoute = path && path.some((l) => l.from === city || l.to === city);
-    svgContent += `
-      <circle cx="${x}" cy="${y}" r="${onRoute ? 9 : 6}" fill="${onRoute ? "#2B2620" : "#fff"}" stroke="#2B2620" stroke-width="2"/>
-      ${onRoute ? `<circle cx="${x}" cy="${y}" r="3.4" fill="#F4A300"/>` : ""}
-    `;
-  });
-
-  // City labels
-  Object.entries(cityXY).forEach(([city, [x, y]]) => {
-    const onRoute = path && path.some((l) => l.from === city || l.to === city);
-    if (!onRoute && path) return; // only label relevant cities
-    svgContent += `
-      <rect x="${x - 2}" y="${y + 12}" width="${Math.min(city.length * 6.4 + 10, 190)}" height="16" rx="4" fill="white" opacity="0.92"/>
-      <text x="${x + 3}" y="${y + 24}" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#2B2620">${city}</text>
-    `;
-  });
-
-  svg.innerHTML = svgContent;
-
-  // Legend
-  if (path && path.length) {
-    legend.innerHTML = path
-      .map((leg, i) => `
-      <div class="item"><span class="sw" style="background:${legColors[i % legColors.length]}"></span>${leg.from} → ${leg.to}</div>
-    `)
-      .join("");
-  } else {
-    legend.innerHTML = "";
-  }
-}
-
-// Initial empty map render
-renderMap(null);
-
-// ============================================
 // VIEW TOGGLE (LIST / MAP)
 // ============================================
 
@@ -437,5 +330,4 @@ document.getElementById("tabMap").addEventListener("click", () => {
   document.getElementById("tabList").classList.remove("active");
   document.getElementById("listView").style.display = "none";
   document.getElementById("mapView").style.display = "block";
-  renderMap(lastPath);
 });

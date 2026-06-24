@@ -2,7 +2,7 @@
   --ink: #241F1A;
   --cream: #F2EEE3;
   --board: #15120F;
-  --board-amber: #F4A300;
+  --board-amber: #87AF28;
   --red: #C1272D;
   --oebb-red: #D6304A;
   --green: #1B5E3F;
@@ -108,12 +108,10 @@ body {
   text-transform: uppercase;
 }
 
-.content{
-  flex:1;
-  padding:20px 20px 28px;
-  overflow-y:auto;
-  min-height:0;
-  -webkit-overflow-scrolling:touch;
+.content {
+  flex: 1;
+  padding: 20px 20px 28px;
+  overflow-y: auto;
 }
 
 .field {
@@ -329,7 +327,7 @@ body {
 
 .leg .time.arr {
   text-align: right;
-  color: var(--board-amber);
+  color: #F2EEE3;
 }
 
 .leg .mid {
@@ -348,7 +346,7 @@ body {
 
 .leg .mid .train {
   font-family: 'IBM Plex Mono', monospace;
-  color: var(--board-amber);
+  color: #F4A300;
   letter-spacing: 1px;
   display: inline-flex;
   align-items: center;
@@ -380,7 +378,7 @@ body {
   min-width: 15px;
   height: 15px;
   padding: 0 3px;
-  border: 1px solid #ff0000;
+
   border-radius: 4px;
   background: rgba(255, 0, 0, 0.08);
   color: #ff0000;
@@ -561,7 +559,7 @@ body {
   width: 220px;
   height: 220px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(244, 163, 0, 0.16), transparent 70%);
+  background: f8f9fb;
 }
 
 .login-top {
