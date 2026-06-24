@@ -55,8 +55,8 @@ const travelDateInput = document.getElementById("travelDate");
 
 // Initialize date & time inputs
 travelDateInput.value = "2026-07-01";
-document.getElementById("startTime").value = "08:00";
-document.getElementById("endTime").value = "16:00";
+document.getElementById("startTime").value = "10:00";
+document.getElementById("endTime").value = "18:00";
 
 // Populate station dropdowns
 if (stations) {
@@ -66,7 +66,7 @@ if (stations) {
   });
 }
 
-const defaultStation = "Wien Hauptbahnhof";
+const defaultStation = "Villach Hauptbahnhof";
 if (stations && !stations.includes(defaultStation)) {
   fromSel.innerHTML = `<option value="${defaultStation}">${defaultStation}</option>` + fromSel.innerHTML;
   toSel.innerHTML = `<option value="${defaultStation}">${defaultStation}</option>` + toSel.innerHTML;
