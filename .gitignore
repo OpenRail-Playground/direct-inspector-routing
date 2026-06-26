@@ -1,3 +1,4 @@
 Input_data/operational_trainnumber_weights_real.csv
 __pycache__/*
 export_df.pkl
+.venv
