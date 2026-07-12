@@ -61,12 +61,12 @@ def search():
             end_time=submitted['end_time'],
             start_station=submitted['from'],
             end_station=submitted['to'],
-            operator_weights_path=os.path.join(BASE_DIR, 'Input_data/operational_trainnumber_weights.csv'),
+            operational_trainnumber_weights_path=os.path.join(BASE_DIR, 'Input_data/operational_trainnumber_weights.csv'),
             calendar_dates_path=os.path.join(BASE_DIR, 'Input_data/calendar_dates.txt'),
             calendar_path=os.path.join(BASE_DIR, 'Input_data/calendar.txt'),
             stop_times_path=os.path.join(BASE_DIR, 'Input_data/stop_times.txt'),
             stops_path=os.path.join(BASE_DIR, 'Input_data/stops.txt'),
-            trip_path=os.path.join(BASE_DIR, 'Input_data/trips.txt'),
+            trips_path=os.path.join(BASE_DIR, 'Input_data/trips.txt'),
         )
         app.logger.info('Route rows generated: %s', len(export_df))
 
